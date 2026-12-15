@@ -1,11 +1,13 @@
 @font-face {
 	font-family: "GriffosFont";
-	src: url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.eot");
-	src: url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.eot?#iefix")format("embedded-opentype"),
-	url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.woff2")format("woff2"),
-	url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.woff")format("woff"),
-	url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.ttf")format("truetype"),
-	url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.svg#GriffosFont")format("svg");
+	src:	
+		local(source/fonts/griffosFont/GriffosFont.woff2),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.eot"),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.eot?#iefix")format("embedded-opentype"),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.woff2")format("woff2"),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.woff")format("woff"),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.ttf")format("truetype"),
+		url("https://db.onlinewebfonts.com/t/68fb8f6fadd5a10ac6c5e8c0783aacea.svg#GriffosFont")format("svg");
 	font-weight: 100;
 	font-style: normal;
 	font-display: swap;
@@ -13,12 +15,14 @@
 
 @font-face {
 	font-family: "GriffosSCapsFont";
-	src: url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.eot");
-	src: url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.eot?#iefix")format("embedded-opentype"),
-	url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.woff2")format("woff2"),
-	url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.woff")format("woff"),
-	url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.ttf")format("truetype"),
-	url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.svg#GriffosSCapsFont")format("svg");
+	src: 
+		local(source/fonts/griffosFont/GriffosFont.woff2),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.eot"),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.eot?#iefix")format("embedded-opentype"),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.woff2")format("woff2"),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.woff")format("woff"),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.ttf")format("truetype"),
+		url("https://db.onlinewebfonts.com/t/fff77e155326a25bcd51f1a534df7573.svg#GriffosSCapsFont")format("svg");
 
 	font-weight: 500;
 	font-style: normal;
@@ -27,7 +31,10 @@
 
 body
 {
+	timeline-scope: --sections-tl;
 	overflow: hidden;
+	overflow-x: hidden;
+	scroll-behavior: smooth;
 	background-color: #244900;
 /*	background-image: url(img/extendedEdges.png);*/
 	background-position: -10% -10%;
@@ -68,9 +75,10 @@ body
 	width: 490px;
 	height: 250px;
 
-	overflow: scroll;
+	overflow-y: scroll;
+	overflow-x: hidden;
 
-	top: 0;
+	top: 0px;
 	left: 310px;
 
 	padding-left: 90px;
@@ -80,36 +88,65 @@ body
 
 	background-image: url(img/boxBg.png);
 	background-color: #33aa16;
+
 	background-blend-mode: color-dodge;
 
 	line-height: normal;
 
-	h1
+	margin-top: -11px;
+	font-size: 31px;
+
+	scrollbar-width: none;
+	scroll-timeline: --sections-tl block;
+
+	animation: landing-animation ease-in-out;
+	animation-timeline: --sections-tl;
+
+	.title
 	{
 		font-family: GriffosSCapsFont;
 		font-weight: 1300;
 		font-size: 60px;
 		color: #232323;
 		margin-bottom: -40px;
+		animation: landingTextAnim ease-in-out;
+		animation-timeline: --sections-tl;
 	}
 
-	h2
+	.degree
 	{
 		font-weight: 565;
 		font-size: 43px;
 		color: #002e00;
-		line-height: 85%;
+		line-height: 80%;
 		margin-bottom: 10px;
+		animation: landingTextAnim ease-in-out;
+		animation-timeline: --sections-tl;
 	}
 
-	margin-top: -11px;
-	font-size: 31px;
-	color: #244900;
+	.uni
+	{
+		color: #244900;
+	}
 
-	scrollbar-width: none;
+	.divider
+	{
+		height: 600px;
+	}
+	
+}
 
-	animation: shape-animation linear;
-	animation-timeline: scroll(self block);
+.hid
+{
+	visibility: hidden;
+
+}
+
+.scroller
+{
+	position: relative;
+	height: 1000px;
+	background-color: #000000;
 }
 
 .pfp
@@ -122,23 +159,50 @@ body
 	background-color: #FFFFFF;
 	padding: 45px;
 
-	animation: shape-animation linear;
-	animation-timelne: scroll(block);
+	animation: pfp-animation ease-out;
+	animation-timeline: --sections-tl;
 }
 
-@layer animations
+@keyframes landing-animation
 {
-	@keyframes shape-animation
+	0%
 	{
-		0%
-		{
-			top: 0;
-			left: 310px;
-		}
-		
-		100%
-		{
-			top: 800px;
-		}
+		width: 490px;
+		left: 310px;
+	}
+	
+	100%
+	{
+		width: 1920px;
+		left: -10px;
+	}
+}
+
+@keyframes pfp-animation
+{
+	0%
+	{
+		top: -520px;
+		left: -400px;
+	}
+	100%
+	{
+		left: -770px;
+	}
+}
+
+@keyframes landingTextAnim
+{
+	0%
+	{
+		opacity: 100%;
+	}
+	40%
+	{
+		opacity: 0%;
+	}
+	100%
+	{
+		opacity: 0%;
 	}
 }
