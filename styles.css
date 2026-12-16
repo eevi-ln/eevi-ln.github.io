@@ -94,7 +94,7 @@ body
 	line-height: normal;
 
 	margin-top: -11px;
-	font-size: 31px;
+	font-size: 40px;
 
 	scrollbar-width: none;
 	scroll-timeline: --sections-tl block;
@@ -102,7 +102,7 @@ body
 	animation: landing-animation ease-in-out;
 	animation-timeline: --sections-tl;
 
-	.title
+	h1
 	{
 		font-family: GriffosSCapsFont;
 		font-weight: 1300;
@@ -113,10 +113,13 @@ body
 		animation-timeline: --sections-tl;
 	}
 
+	h2
+	{ font-size: 44px; margin-bottom: 0px; }
+
 	.degree
 	{
 		font-weight: 565;
-		font-size: 43px;
+		font-size: 37px;
 		color: #002e00;
 		line-height: 80%;
 		margin-bottom: 10px;
@@ -127,26 +130,92 @@ body
 	.uni
 	{
 		color: #244900;
+		margin-top: 25px;
+		font-size: 31px;
 	}
 
 	.divider
+	{ height: 150px; }
+
+	.scroller
 	{
-		height: 600px;
-	}
+		height: 530px;
+		scrollbar-width: none;
+		position: relative;
+		width: 90vw;
+		display: flex;
+		flex-direction: row;
 	
-}
+		overflow-x: scroll;
 
-.hid
-{
-	visibility: hidden;
+		.section:not(:first-child)
+		{
+			border-left: solid;
+			padding-left: 60px;
+		}
+		.section
+		{
+			display: flex;
+			flex-direction: column;
 
-}
+			h2
+			{position: sticky; font-size: 42px; margin-bottom: -10px; flex: 1}
 
-.scroller
-{
-	position: relative;
-	height: 1000px;
-	background-color: #000000;
+			.items
+			{
+				display: flex;
+				flex-flow: row nowrap;
+
+				article
+				{
+					width: 400px;
+					height: 420px;
+					position: relative;
+					margin-right: 70px;
+	
+					.subject
+					{
+						position: relative;
+						font-size: 29px;
+						font-weight: 600;
+					}
+	
+					.description
+					{
+						position: relative;
+						margin-top: -10px;
+						font-size: 27px;
+	
+					}
+	
+					.institution
+					{
+						position: absolute;
+						bottom: 60px;
+						font-size: 25px;
+					}
+	
+					.location
+					{
+						position: absolute;
+						bottom: 35px;
+						font-size: 22px;
+					}
+	
+					.year
+					{
+						position: absolute;
+						bottom: 0px;
+						font-size: 24px;
+						color: #058705;
+					}
+	
+					padding-right: 20px;
+					font-size: 32px;
+				}
+			}
+		}
+	}
 }
 
 .pfp
@@ -168,13 +237,32 @@ body
 	0%
 	{
 		width: 490px;
+		height: 250px;
 		left: 310px;
 	}
 	
+	50%
+	{
+		width: 90vw;
+		height: 300px;
+		left: -15px;
+	}
+
+	60%
+	{
+		top: 0px;
+		width: 90vw;
+		height: 300px;
+		left: -15px;
+	}
+
 	100%
 	{
-		width: 1920px;
-		left: -10px;
+		top: 110px;
+		width: 90vw;
+		height: 550px;
+		left: -15px;
+
 	}
 }
 
@@ -185,24 +273,15 @@ body
 		top: -520px;
 		left: -400px;
 	}
+	50%
+	{
+		left: -770px;
+		top: -520px;
+	}
 	100%
 	{
 		left: -770px;
-	}
-}
-
-@keyframes landingTextAnim
-{
-	0%
-	{
-		opacity: 100%;
-	}
-	40%
-	{
-		opacity: 0%;
-	}
-	100%
-	{
+		top: -520px;
 		opacity: 0%;
 	}
 }
