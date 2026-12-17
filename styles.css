@@ -43,7 +43,7 @@ body
 	background-blend-mode: darken;
 
 	image-rendering: -webkit-optimize-contrast;
-	image-rendering: crisp-edeges;
+	image-rendering: crisp-edges;
 	image-rendering: optimizeSpeed;
 	image-rendering: -moz-crisp-edges;
 	image-rendering: -o-crisp-edges;
@@ -78,7 +78,7 @@ body
 	overflow-y: scroll;
 	overflow-x: hidden;
 
-	top: 0px;
+	top: 0;
 	left: 310px;
 
 	padding-left: 90px;
@@ -105,7 +105,7 @@ body
 	h1
 	{
 		font-family: GriffosSCapsFont;
-		font-weight: 1300;
+		font-weight: 900;
 		font-size: 60px;
 		color: #232323;
 		margin-bottom: -40px;
@@ -114,11 +114,11 @@ body
 	}
 
 	h2
-	{ font-size: 44px; margin-bottom: 0px; }
+	{ font-size: 44px; margin-bottom: 0; }
 
 	.degree
 	{
-		font-weight: 565;
+		font-weight: 600;
 		font-size: 37px;
 		color: #002e00;
 		line-height: 80%;
@@ -159,7 +159,7 @@ body
 			flex-direction: column;
 
 			h2
-			{position: sticky; font-size: 42px; margin-bottom: -10px; flex: 1}
+			{position: sticky; font-size: 42px; margin-bottom: -10px; flex: 1;}
 
 			.items
 			{
@@ -193,6 +193,7 @@ body
 						position: absolute;
 						bottom: 60px;
 						font-size: 25px;
+						color: #023f02;
 					}
 	
 					.location
@@ -200,12 +201,13 @@ body
 						position: absolute;
 						bottom: 35px;
 						font-size: 22px;
+						color: #0d650d;
 					}
 	
 					.year
 					{
 						position: absolute;
-						bottom: 0px;
+						bottom: 0;
 						font-size: 24px;
 						color: #058705;
 					}
@@ -250,7 +252,7 @@ body
 
 	60%
 	{
-		top: 0px;
+		top: 0;
 		width: 90vw;
 		height: 300px;
 		left: -15px;
@@ -282,6 +284,6 @@ body
 	{
 		left: -770px;
 		top: -520px;
-		opacity: 0%;
+		opacity: 0;
 	}
 }
